@@ -15,7 +15,7 @@ export const startLabel = newLabel("canvas/sequence", [
                 xAlign: [0, 1, 1, 0, 0],
                 yAlign: [0, 0, 1, 1, 0],
             },
-            { repeat: Infinity, duration: 10 },
+            { loop: true, duration: 10 },
         );
     },
 ]);

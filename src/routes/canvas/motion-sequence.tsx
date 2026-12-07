@@ -12,13 +12,13 @@ export const startLabel = newLabel("canvas/motion-sequence", [
         canvas.animate(
             alien,
             [
-                [{ xAlign: 0, yAlign: 0 }, { ease: "circInOut" }],
-                [{ xAlign: 1, yAlign: 0 }, { ease: "backInOut" }],
+                [{ xAlign: 0, yAlign: 0 }, { ease: "inOutCirc" }],
+                [{ xAlign: 1, yAlign: 0 }, { ease: "inOutBack" }],
                 [{ xAlign: 1, yAlign: 1 }, { ease: "linear" }],
-                [{ xAlign: 0, yAlign: 1 }, { ease: "anticipate" }],
-                [{ xAlign: 0, yAlign: 0 }, { ease: "easeOut" }],
+                [{ xAlign: 0, yAlign: 1 }, { ease: "inOutBack" }],
+                [{ xAlign: 0, yAlign: 0 }, { ease: "outQuad" }],
             ],
-            { repeat: 10, duration: 10 },
+            { loop: 10 },
         );
     },
 ]);

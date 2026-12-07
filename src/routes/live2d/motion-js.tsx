@@ -26,7 +26,7 @@ export const startLabel = newLabel("live2d/motion-js", [
                 [{ x: canvas.width * 0.7 }, { duration: 2, ease: "linear" }],
                 [{ x: canvas.width * 0.3 }, { duration: 2, ease: "linear" }],
             ],
-            { repeat: Infinity },
+            { loop: true },
         );
     },
 ]);

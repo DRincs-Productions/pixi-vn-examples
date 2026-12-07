@@ -8,7 +8,7 @@ import TextInputDialog from "@/components/narration/TextInputDialog";
 import { rootRoute } from "../../__root";
 import inkText from "./basic.ink?raw";
 
-const START_KNOT = "start";
+const START_KNOT = "ink_canvas_basic";
 
 export const inkCanvasBasicRoute = createRoute({
     getParentRoute: () => rootRoute,

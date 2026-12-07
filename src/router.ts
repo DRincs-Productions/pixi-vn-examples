@@ -25,6 +25,7 @@ import { imageSpriteShowRoute } from "./routes/canvas/image-sprite-show";
 import { irisinTransitionRoute } from "./routes/canvas/irisin-transition";
 import { mirrorRoute } from "./routes/canvas/mirror";
 import { motionSequenceRoute } from "./routes/canvas/motion-sequence";
+import { animatorKitRoute } from "./routes/canvas/animatorkit";
 import { moveRoute } from "./routes/canvas/move";
 import { moveinTransitionRoute } from "./routes/canvas/movein-transition";
 import { noisedissolveinTransitionRoute } from "./routes/canvas/noisedissolvein-transition";
@@ -120,6 +121,7 @@ const routeTree = rootRoute.addChildren([
     // canvas
     performanceRoute,
     moveRoute,
+    animatorKitRoute,
     rotateRoute,
     fadeRoute,
     zoomRoute,

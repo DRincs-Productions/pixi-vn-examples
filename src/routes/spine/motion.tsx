@@ -31,7 +31,7 @@ export const startLabel = newLabel("spine/motion", [
                 [{ xAlign: 0 }, { duration: 1, ease: "linear" }],
                 [{ scaleX: 1 }, { duration: 0.2 }],
             ],
-            { repeat: Infinity },
+            { loop: true },
         );
     },
 ]);

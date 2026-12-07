@@ -25,3 +25,11 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Biome configuration
 
 If you are developing a production application, you can adjust the lint and formatter rules in `biome.json`. See the [Biome configuration documentation](https://biomejs.dev/reference/configuration/) for the full list of rules and categories.
+
+## AnimatorKit Editor
+
+Open `/canvas/animatorkit` to compare the native Anime.js preview with the tracked Pixi'VN animation.
+To edit the preview locally, run `bunx @animatorkit/editor` from this directory, then run `bun run dev`.
+In the editor, select **Hero lift** and save changes to its native call in `src/routes/canvas/animatorkit.tsx`.
+The next step passes the same parameters to `fromAnimeAnimation`. The Ink example at
+`/ink/canvas/basic` shows a `# animate` tag with a duration in seconds.

@@ -9,10 +9,10 @@ import { rootRoute } from "../__root";
 export const startLabel = newLabel("canvas/move", [
     async () => {
         const alien = await showImage("alien", "eggHead");
-        canvas.animate(alien, { xAlign: 1, yAlign: 0 }, { ease: "easeOut" });
+        canvas.animate(alien, { xAlign: 1, yAlign: 0 }, { ease: "outQuad" });
     },
-    () => canvas.animate<ImageSprite>("alien", { xAlign: 1, yAlign: 1 }, { ease: "backOut" }),
-    () => canvas.animate<ImageSprite>("alien", { xAlign: 0, yAlign: 1 }, { ease: "circIn" }),
+    () => canvas.animate<ImageSprite>("alien", { xAlign: 1, yAlign: 1 }, { ease: "outBack" }),
+    () => canvas.animate<ImageSprite>("alien", { xAlign: 0, yAlign: 1 }, { ease: "inCirc" }),
     () => canvas.animate<ImageSprite>("alien", { xAlign: 0, yAlign: 0 }, { ease: "linear" }),
 ]);
 

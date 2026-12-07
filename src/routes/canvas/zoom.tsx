@@ -9,7 +9,7 @@ import { rootRoute } from "../__root";
 export const startLabel = newLabel("canvas/zoom", [
     async () => {
         const alien = await showImage("alien", "eggHead", { align: 0.5, anchor: 0.5, scale: 0 });
-        canvas.animate(alien, { scaleX: 1, scaleY: 1 }, { ease: "circInOut", duration: 1 });
+        canvas.animate(alien, { scaleX: 1, scaleY: 1 }, { ease: "inOutCirc", duration: 1 });
     },
 ]);
 

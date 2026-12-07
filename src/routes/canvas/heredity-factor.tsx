@@ -17,11 +17,11 @@ export const startLabel = newLabel("canvas/heredity-factor", [
     async () => {
         const alien = await showImage("alien", "eggHead", { anchor: 0.5, align: 0.5 });
 
-        canvas.animate(alien, { angle: 360 }, { duration: 5, repeat: Infinity });
+        canvas.animate(alien, { angle: 360 }, { duration: 5, loop: true });
         canvas.animate(
             alien,
             { xAlign: [0, 1, 1, 0, 0], yAlign: [0, 0, 1, 1, 0] },
-            { repeat: Infinity, duration: 10 },
+            { loop: true, duration: 10 },
         );
     },
     async () => await showImage("alien", "flowerTop"),

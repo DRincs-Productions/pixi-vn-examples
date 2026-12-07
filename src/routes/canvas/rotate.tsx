@@ -12,7 +12,7 @@ export const startLabel = newLabel("canvas/rotate", [
         canvas.animate(
             alien,
             { angle: 360 },
-            { duration: 1, type: "spring", repeat: Infinity, repeatDelay: 0.2 },
+            { spring: { duration: 1 }, loop: true, loopDelay: 0.2 },
         );
     },
 ]);
