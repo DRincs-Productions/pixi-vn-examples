@@ -6,6 +6,8 @@ This project is a collection of runnable examples for **Pixi'VN**, the JavaScrip
 
 Each example lives behind its own route. Each route is responsible for starting a specific `label` that demonstrates one Pixi'VN feature or pattern.
 
+Use the Bun version pinned in `package.json`. Install dependencies with `bun install --frozen-lockfile`.
+
 ## Example lifecycle
 
 Every example follows the same lifecycle:
@@ -45,11 +47,11 @@ This project uses shadcn (see `components.json`). Whenever a UI component is nee
 
 1. **First check if shadcn already has it.** Use the shadcn CLI to search/view before writing anything:
    ```bash
-   npx shadcn search <query>
-   npx shadcn view <component>
+   bunx shadcn search <query>
+   bunx shadcn view <component>
    ```
 2. **Add it with the CLI** rather than writing the component by hand:
    ```bash
-   npx shadcn add <component>
+   bunx shadcn add <component>
    ```
 3. Only write a component from scratch if shadcn genuinely has no equivalent. Never create a component from 0 when a shadcn one exists — extend/compose the generated component under `src/components/ui` instead.
