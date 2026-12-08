@@ -84,6 +84,12 @@ import { live2dMotionJsRoute } from "./routes/live2d/motion-js";
 import { live2dShowRoute } from "./routes/live2d/show";
 import { live2dStopMotionsRoute } from "./routes/live2d/stop-motions";
 import { minigameSnakeRoute } from "./routes/minigame/snake";
+import { rigby2dShowRoute } from "./routes/rigby2d/show";
+import { rigby2dAnimationRoute } from "./routes/rigby2d/animation";
+import { rigby2dTracksRoute } from "./routes/rigby2d/tracks";
+import { rigby2dAnimejsRoute } from "./routes/rigby2d/animejs";
+import { rigby2dAnimationSequenceRoute } from "./routes/rigby2d/animation-sequence";
+import { rigby2dClearTracksRoute } from "./routes/rigby2d/clear-tracks";
 import { spineAnimationRoute } from "./routes/spine/animation";
 import { spineAnimationSequenceRoute } from "./routes/spine/animation-sequence";
 import { spineClearTracksRoute } from "./routes/spine/clear-tracks";
@@ -199,6 +205,13 @@ const routeTree = rootRoute.addChildren([
     spineMotionRoute,
     spineAnimationSequenceRoute,
     spineClearTracksRoute,
+    // rigby2d
+    rigby2dShowRoute,
+    rigby2dAnimationRoute,
+    rigby2dTracksRoute,
+    rigby2dAnimejsRoute,
+    rigby2dAnimationSequenceRoute,
+    rigby2dClearTracksRoute,
     // live2d
     live2dShowRoute,
     live2dMotionRoute,

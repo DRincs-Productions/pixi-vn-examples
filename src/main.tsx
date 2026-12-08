@@ -1,5 +1,6 @@
 import { Assets, Container, Game, canvas } from "@drincs/pixi-vn";
 import { Live2DPlugin } from "@drincs/pixi-vn-live2d/core";
+import "@drincs/pixi-vn-rigby2d";
 import "@drincs/pixi-vn-spine";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
