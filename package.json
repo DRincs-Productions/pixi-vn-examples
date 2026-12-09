@@ -6,7 +6,7 @@
   "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "bun --bun vite",
-    "build": "bun --bun tsc -b && bun --bun vite build",
+    "build": "bun --bun tsc -b && vite build",
     "lint": "biome check .",
     "preview": "bun --bun vite preview"
   },
