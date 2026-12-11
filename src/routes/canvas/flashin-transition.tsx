@@ -8,18 +8,24 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/flashin-transition", [
     async () => {
-        await transitions.flashIn("alien", "eggHead");
-        await transitions.flashIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.flashIn({ alias: "alien", component: "eggHead" });
+        await transitions.flashIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.flashIn("alien", "flowerTop", {
-            color: 0xff0033,
-            holdDuration: 0.05,
-            pulses: 3,
-        });
+        await transitions.flashIn(
+            { alias: "alien", component: "flowerTop" },
+            {
+                color: 0xff0033,
+                holdDuration: 0.05,
+                pulses: 3,
+            },
+        );
         transitions.flashOut("human", { color: 0x000000 });
     },
 ]);

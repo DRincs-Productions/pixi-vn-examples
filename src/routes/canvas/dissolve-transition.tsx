@@ -8,14 +8,17 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/dissolve-transition", [
     async () => {
-        await transitions.showWithDissolve("alien", "eggHead");
-        await transitions.showWithDissolve("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.showWithDissolve({ alias: "alien", component: "eggHead" });
+        await transitions.showWithDissolve({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.showWithDissolve("alien", "flowerTop");
+        await transitions.showWithDissolve({ alias: "alien", component: "flowerTop" });
         transitions.removeWithDissolve("human");
     },
 ]);

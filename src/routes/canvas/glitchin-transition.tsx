@@ -8,14 +8,20 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/glitchin-transition", [
     async () => {
-        await transitions.glitchIn("alien", "eggHead");
-        await transitions.glitchIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.glitchIn({ alias: "alien", component: "eggHead" });
+        await transitions.glitchIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.glitchIn("alien", "flowerTop", { strength: 60, bursts: 4, rgbSplit: 10 });
+        await transitions.glitchIn(
+            { alias: "alien", component: "flowerTop" },
+            { strength: 60, bursts: 4, rgbSplit: 10 },
+        );
         transitions.glitchOut("human");
     },
 ]);

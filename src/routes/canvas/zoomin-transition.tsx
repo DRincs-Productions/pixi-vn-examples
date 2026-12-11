@@ -8,14 +8,17 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/zoomin-transition", [
     async () => {
-        await transitions.zoomIn("alien", "eggHead");
-        await transitions.zoomIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.zoomIn({ alias: "alien", component: "eggHead" });
+        await transitions.zoomIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.zoomIn("alien", "flowerTop");
+        await transitions.zoomIn({ alias: "alien", component: "flowerTop" });
         transitions.zoomOut("human");
     },
 ]);

@@ -8,14 +8,17 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/wipein-transition", [
     async () => {
-        await transitions.wipeIn("alien", "eggHead");
-        await transitions.wipeIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.wipeIn({ alias: "alien", component: "eggHead" });
+        await transitions.wipeIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.wipeIn("alien", "flowerTop", { angle: 45 });
+        await transitions.wipeIn({ alias: "alien", component: "flowerTop" }, { angle: 45 });
         transitions.wipeOut("human");
     },
 ]);

@@ -8,14 +8,17 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/fade-transition", [
     async () => {
-        await transitions.showWithFade("alien", "eggHead", { duration: 5 });
-        await transitions.showWithFade("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.showWithFade({ alias: "alien", component: "eggHead" }, { duration: 5 });
+        await transitions.showWithFade({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.showWithFade("alien", "flowerTop");
+        await transitions.showWithFade({ alias: "alien", component: "flowerTop" });
         transitions.removeWithFade("human");
     },
 ]);

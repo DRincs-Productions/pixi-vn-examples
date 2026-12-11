@@ -1,5 +1,3 @@
-import { fromAnimeAnimation } from "@drincs/pixi-vn/animejs";
-import { animate, type AnimationParams, type TargetsParam } from "animejs";
 import { Assets, canvas, Game, narration, newLabel, showImage } from "@drincs/pixi-vn";
 import { createRoute } from "@tanstack/react-router";
 import BackButton from "@/components/narration/BackButton";
@@ -8,29 +6,29 @@ import NarrationScreen from "@/components/narration/NarrationScreen";
 import TextInputDialog from "@/components/narration/TextInputDialog";
 import { rootRoute } from "../__root";
 
-// Keep the options inline so AnimatorKit can save changes back to this call.
-function heroLift<T>(target: TargetsParam, animate: (target: TargetsParam, params: AnimationParams) => T) {
-    return animate(target, {
-        id: "Hero lift",
-        y: 180,
-        duration: 800,
-        ease: "outQuad",
-    });
-}
-
+// A literal `id` in the object of the call lets the AnimatorKit editor list the animation and save changes back here.
 const startLabel = newLabel("canvas/animatorkit", [
     async () => {
-        const hero = await showImage("hero", "eggHead", { x: 400, y: 300, anchor: 0.5 });
-        const preview = heroLift(hero, animate);
-        hero.once("destroyed", () => preview.cancel());
-        narration.dialogue = { text: "Native Anime.js preview. Continue to run the same animation with canvas.animate." };
+        await showImage("hero", "eggHead", { x: 400, y: 300, anchor: 0.5 });
+        canvas.animate("hero", {
+            id: "canvas/animatorkit - hero lift",
+            y: 180,
+            duration: 0.8,
+            ease: "outQuad",
+        });
+        narration.dialogue = {
+            text: 'Open the AnimatorKit editor: "canvas/animatorkit - hero lift" can be edited and saved.',
+        };
     },
     async () => {
-        canvas.remove("hero");
-        const hero = await showImage("hero", "eggHead", { x: 400, y: 300, anchor: 0.5 });
-        const { keyframes, options } = heroLift(hero, (_, parameters) => fromAnimeAnimation(parameters));
-        canvas.animate("hero", keyframes, options);
-        narration.dialogue = { text: "Pixi’VN converted the saved timing to seconds and tracks this animation in game history." };
+        canvas
+            .timeline({ id: "canvas/animatorkit - hero dance", loop: true, alternate: true })
+            .add("hero", { id: "canvas/animatorkit - hero slides", x: 600, duration: 0.8 })
+            .add("hero", { id: "canvas/animatorkit - hero spins", angle: 45, duration: 0.8 }, "<<")
+            .play();
+        narration.dialogue = {
+            text: "A timeline: the editor saves its settings and each step, including its position.",
+        };
     },
 ]);
 

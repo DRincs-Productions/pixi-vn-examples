@@ -23,16 +23,13 @@ export const startLabel = newLabel("spine/motion", [
             animation: "walk",
         });
         canvas.add("boy", spine);
-        canvas.animate(
-            spine,
-            [
-                [{ xAlign: 1 }, { duration: 1, ease: "linear" }],
-                [{ scaleX: -1 }, { duration: 0.2 }],
-                [{ xAlign: 0 }, { duration: 1, ease: "linear" }],
-                [{ scaleX: 1 }, { duration: 0.2 }],
-            ],
-            { loop: true },
-        );
+        canvas
+            .timeline({ loop: true })
+            .add(spine, { xAlign: 1, duration: 1, ease: "linear" })
+            .add(spine, { scaleX: -1, duration: 0.2 })
+            .add(spine, { xAlign: 0, duration: 1, ease: "linear" })
+            .add(spine, { scaleX: 1, duration: 0.2 })
+            .play();
     },
 ]);
 

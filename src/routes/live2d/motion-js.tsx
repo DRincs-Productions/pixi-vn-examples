@@ -20,14 +20,11 @@ export const startLabel = newLabel("live2d/motion-js", [
         });
         await live2d.ready;
         canvas.add("shizuku", live2d);
-        canvas.animate(
-            live2d,
-            [
-                [{ x: canvas.width * 0.7 }, { duration: 2, ease: "linear" }],
-                [{ x: canvas.width * 0.3 }, { duration: 2, ease: "linear" }],
-            ],
-            { loop: true },
-        );
+        canvas
+            .timeline({ loop: true })
+            .add(live2d, { x: canvas.width * 0.7, duration: 2, ease: "linear" })
+            .add(live2d, { x: canvas.width * 0.3, duration: 2, ease: "linear" })
+            .play();
     },
 ]);
 

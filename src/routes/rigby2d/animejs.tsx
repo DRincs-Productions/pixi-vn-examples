@@ -26,7 +26,7 @@ export const startLabel = newLabel("rigby2d/animejs", [
         });
         canvas.add("mecha", mecha);
         // The skeleton keeps walking while Anime.js moves the whole model.
-        canvas.animate(mecha, { xAlign: 0.5 }, { duration: 3, ease: "linear" });
+        canvas.animate(mecha, { xAlign: 0.5, duration: 3, ease: "linear" });
     },
     () => {
         canvas.find<Rigby>("mecha")?.setAnimation("idle", { loop: true, mix: 0.2 });

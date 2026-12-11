@@ -8,14 +8,20 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/noisedissolvein-transition", [
     async () => {
-        await transitions.noiseDissolveIn("alien", "eggHead");
-        await transitions.noiseDissolveIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.noiseDissolveIn({ alias: "alien", component: "eggHead" });
+        await transitions.noiseDissolveIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.noiseDissolveIn("alien", "flowerTop", { edge: "soft", noiseScale: 4 });
+        await transitions.noiseDissolveIn(
+            { alias: "alien", component: "flowerTop" },
+            { edge: "soft", noiseScale: 4 },
+        );
         transitions.noiseDissolveOut("human");
     },
 ]);

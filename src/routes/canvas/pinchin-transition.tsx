@@ -8,14 +8,17 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/pinchin-transition", [
     async () => {
-        await transitions.pinchIn("alien", "eggHead");
-        await transitions.pinchIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.pinchIn({ alias: "alien", component: "eggHead" });
+        await transitions.pinchIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.pinchIn("alien", "flowerTop", { mode: "bulge" });
+        await transitions.pinchIn({ alias: "alien", component: "flowerTop" }, { mode: "bulge" });
         transitions.pinchOut("human");
     },
 ]);

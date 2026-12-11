@@ -8,14 +8,17 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/movein-transition", [
     async () => {
-        await transitions.moveIn("alien", "eggHead", { direction: "up" });
-        await transitions.moveIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.moveIn({ alias: "alien", component: "eggHead" }, { direction: "up" });
+        await transitions.moveIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.moveIn("alien", "flowerTop", { direction: "up" });
+        await transitions.moveIn({ alias: "alien", component: "flowerTop" }, { direction: "up" });
         transitions.moveOut("human");
     },
 ]);

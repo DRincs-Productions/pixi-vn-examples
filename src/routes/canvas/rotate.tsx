@@ -9,11 +9,7 @@ import { rootRoute } from "../__root";
 export const startLabel = newLabel("canvas/rotate", [
     async () => {
         const alien = await showImage("alien", "eggHead", { align: 0.5, anchor: 0.5 });
-        canvas.animate(
-            alien,
-            { angle: 360 },
-            { spring: { duration: 1 }, loop: true, loopDelay: 0.2 },
-        );
+        canvas.animate(alien, { angle: 360, spring: { duration: 1 }, loop: true, loopDelay: 0.2 });
     },
 ]);
 

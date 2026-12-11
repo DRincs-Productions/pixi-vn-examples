@@ -9,7 +9,7 @@ import { rootRoute } from "../__root";
 export const startLabel = newLabel("canvas/fade", [
     async () => {
         const alien = await showImage("alien", "eggHead", { align: 0.5, anchor: 0.5, alpha: 0 });
-        canvas.animate(alien, { alpha: 1 }, { ease: "linear", duration: 1 });
+        canvas.animate(alien, { alpha: 1, ease: "linear", duration: 1 });
     },
 ]);
 

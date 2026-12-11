@@ -9,17 +9,14 @@ import { rootRoute } from "../__root";
 export const startLabel = newLabel("canvas/motion-sequence", [
     async () => {
         const alien = await showImage("alien", "eggHead");
-        canvas.animate(
-            alien,
-            [
-                [{ xAlign: 0, yAlign: 0 }, { ease: "inOutCirc" }],
-                [{ xAlign: 1, yAlign: 0 }, { ease: "inOutBack" }],
-                [{ xAlign: 1, yAlign: 1 }, { ease: "linear" }],
-                [{ xAlign: 0, yAlign: 1 }, { ease: "inOutBack" }],
-                [{ xAlign: 0, yAlign: 0 }, { ease: "outQuad" }],
-            ],
-            { loop: 10 },
-        );
+        canvas
+            .timeline({ loop: 10 })
+            .add(alien, { xAlign: 0, yAlign: 0, ease: "inOutCirc" })
+            .add(alien, { xAlign: 1, yAlign: 0, ease: "inOutBack" })
+            .add(alien, { xAlign: 1, yAlign: 1, ease: "linear" })
+            .add(alien, { xAlign: 0, yAlign: 1, ease: "inOutBack" })
+            .add(alien, { xAlign: 0, yAlign: 0, ease: "outQuad" })
+            .play();
     },
 ]);
 

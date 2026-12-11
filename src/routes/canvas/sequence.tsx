@@ -9,14 +9,12 @@ import { rootRoute } from "../__root";
 export const startLabel = newLabel("canvas/sequence", [
     async () => {
         const alien = await showImage("alien", "eggHead");
-        canvas.animate(
-            alien,
-            {
-                xAlign: [0, 1, 1, 0, 0],
-                yAlign: [0, 0, 1, 1, 0],
-            },
-            { loop: true, duration: 10 },
-        );
+        canvas.animate(alien, {
+            xAlign: [0, 1, 1, 0, 0],
+            yAlign: [0, 0, 1, 1, 0],
+            loop: true,
+            duration: 10,
+        });
     },
 ]);
 

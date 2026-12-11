@@ -8,14 +8,20 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/blurin-transition", [
     async () => {
-        await transitions.blurIn("alien", "eggHead");
-        await transitions.blurIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.blurIn({ alias: "alien", component: "eggHead" });
+        await transitions.blurIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.blurIn("alien", "flowerTop", { strength: 60, quality: 6 });
+        await transitions.blurIn(
+            { alias: "alien", component: "flowerTop" },
+            { strength: 60, quality: 6 },
+        );
         transitions.blurOut("human");
     },
 ]);

@@ -8,14 +8,20 @@ import { rootRoute } from "../__root";
 
 export const startLabel = newLabel("canvas/ripplein-transition", [
     async () => {
-        await transitions.rippleIn("alien", "eggHead");
-        await transitions.rippleIn("human", {
-            value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
-            options: { scale: 0.5, xAlign: 0.7 },
+        await transitions.rippleIn({ alias: "alien", component: "eggHead" });
+        await transitions.rippleIn({
+            alias: "human",
+            component: {
+                value: ["m01-body", "m01-eyes-smile", "m01-mouth-smile00"],
+                options: { scale: 0.5, xAlign: 0.7 },
+            },
         });
     },
     async () => {
-        await transitions.rippleIn("alien", "flowerTop", { origin: { x: 0.2, y: 0.8 }, amplitude: 45 });
+        await transitions.rippleIn(
+            { alias: "alien", component: "flowerTop" },
+            { origin: { x: 0.2, y: 0.8 }, amplitude: 45 },
+        );
         transitions.rippleOut("human");
     },
 ]);
