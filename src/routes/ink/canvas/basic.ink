@@ -5,7 +5,7 @@
 # show image skully x 220 y 220 with zoomin
 # pause
 # move eggHead x 300 y 0
-# animate flowerTop angle 360 options duration 0.8 ease "outQuad"
+# animate flowerTop angle 360 duration 0.8 ease "outQuad"
 # edit image helmlok alpha 0.5
 # shake skully
 # pause
